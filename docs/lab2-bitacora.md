@@ -1,8 +1,5 @@
 # Bitácora del Lab 2 · ReservaSalud
 
-Una entrada por sesión: qué hice, qué medí, qué me bloqueó y cómo lo resolví.
-Las cifras que pide la guía se copian aquí; el anexo de evidencias las referencia.
-
 ## Sesión 1 (Partes 0 a C)
 
 ### Parte 0 · Equipo
@@ -196,6 +193,17 @@ Pregunta incómoda: una cita de cardiología a las 19:30 termina a las 20:15 y l
 ### Parte F · Revisión estructural y revisión con IA
 
 Mi revisión SOLID, la auditoría de la revisión de la IA y la comparación de las dos están en [`docs/revision-estructural.md`](revision-estructural.md). La revisión de la IA, tal cual, es la E8.
+
+**F.4 · Revisión del trabajo de un compañero.** Como el grupo es impar, no tengo el repositorio de ningún compañero que revisar. Por indicación del profesor, quien revisa mi repositorio es mi segunda cuenta, Tubolimones. Como F.4 cuento los comentarios que dejé con esa cuenta en mis PR del plan y de la caracterización, y en los siguientes. Todos siguen Conventional Comments:
+
+| PR | Comentario | Enlace |
+|---|---|---|
+| #11 (plan de ACS) | `question:` de dónde sale el umbral de 10 s de RC-3 | [comentario](https://github.com/alopez02-star/reservasalud/pull/11#discussion_r4776771006) |
+| #14 (caracterización) | `question:` el límite de las 19:30, cuando una cita de cardiología termina a las 20:15 | [comentario](https://github.com/alopez02-star/reservasalud/pull/14#discussion_r4777948758) |
+| #15 (inyección SQL) | `suggestion:` una regla de Semgrep para que no vuelvan los f-strings dentro de `text(...)` | [comentario](https://github.com/alopez02-star/reservasalud/pull/15#discussion_r4777957805) |
+| #17 (revisión estructural) | `question:` si el punto 1.5 es una alucinación o es cierto en parte | [comentario](https://github.com/alopez02-star/reservasalud/pull/17#discussion_r4778066539) |
+
+Los comentarios los redacté con ayuda de IA y así consta en la declaración de uso de IA.
 
 ## Sesión 3 (Partes G y H)
 
