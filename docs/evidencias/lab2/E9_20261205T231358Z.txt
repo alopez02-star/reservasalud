@@ -1,0 +1,14 @@
+== EVIDENCIA E9 · alumno=E041 · repo=alopez02-star/reservasalud · rama=refactor/puertos-adaptadores · commit=f1ad483 · hora=2026-12-05T23:13:58Z
+== QUÉ DEMUESTRA: Refactorización por pasos y caracterización en verde sin el servicio heredado
+== ORDEN: bash -c git log --oneline main..HEAD; ls src/citas_api/servicio_citas.py 2>&1; pytest -m caracterizacion -q
+
+f1ad483 refactor: retirar ServicioCitas tras migrar a puertos y adaptadores
+91c8e2c refactor: raíz de composición en api/app.py y nuevo main.py
+140eaa1 refactor: adaptadores SQL, SMTP y reloj del sistema
+c43d5b6 refactor: casos de uso ReservarCita, CancelarCita y ConsultarHistorial
+7959294 refactor: dominio con errores, modelos y puertos
+ls: cannot access 'src/citas_api/servicio_citas.py': No such file or directory
+.................................                                        [100%]
+33 passed in 5.43s
+
+== CÓDIGO DE SALIDA: 0
