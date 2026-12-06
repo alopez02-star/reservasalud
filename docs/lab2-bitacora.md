@@ -240,3 +240,5 @@ Prueba de fuego: con `import smtplib` y `from sqlalchemy import text` en `domini
 ADR-0002: la arquitectura como prueba, con las alternativas (revisión manual, prueba propia con `ast`) y el riesgo aceptado (excepciones con `ignore_imports` sin justificar). PR «build: contratos de arquitectura con import-linter».
 
 ## Sesión 4 (Partes I y J)
+
+<!-- Prueba de fuego de G3 (Paso I.6): PR inocuo que no se fusiona. -->
