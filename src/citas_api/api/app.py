@@ -61,10 +61,9 @@ def dependencias_de_produccion() -> Dependencias:
     from citas_api.adaptadores.reloj_sistema import RelojSistema
     from citas_api.adaptadores.repositorio_sql import RepositorioCitasSQL
 
-    url = os.environ.get(
-        "DATABASE_URL",
-        "postgresql+psycopg://reservasalud:reservasalud@localhost:5432/reservasalud",
-    )
+    # Sin valor por defecto: las credenciales no viven en el código y, si falta la variable,
+    # el servicio falla al arrancar en lugar de conectarse en silencio a otra base de datos.
+    url = os.environ["DATABASE_URL"]
     repo = RepositorioCitasSQL(create_engine(url))
     repo.crear_esquema()
     notificador = NotificadorSMTP(
