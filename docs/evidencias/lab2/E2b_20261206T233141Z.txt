@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E041 · repo=alopez02-star/reservasalud · rama=main · commit=ca82cf7 · hora=2026-12-06T23:31:41Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":28894920,"name":"main protegida","target":"branch","source_type":"Repository","source":"alopez02-star/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5Yl07GzgG45sg","_links":{"self":{"href":"https://api.github.com/repos/alopez02-star/reservasalud/rulesets/28894920"},"html":{"href":"https://github.com/alopez02-star/reservasalud/rules/28894920"}},"created_at":"2026-12-07T00:17:39.643+01:00","updated_at":"2026-12-07T00:17:39.673+01:00"}]
+== CÓDIGO DE SALIDA: 0
