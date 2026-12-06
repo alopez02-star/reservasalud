@@ -1,0 +1,22 @@
+# Dependabot para ReservaSalud: la misma configuración que en el Lab 1 (Parte I).
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # 0 = sin PR de mantenimiento rutinario; los de seguridad siguen llegando.
+    open-pull-requests-limit: 0
+    groups:
+      parches-de-seguridad:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: "build"
+      include: "scope"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
