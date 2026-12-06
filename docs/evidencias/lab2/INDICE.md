@@ -20,4 +20,4 @@
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261206T004611Z.txt](E13a_20261206T004611Z.txt) | `11d6432` | [ejecución](https://github.com/alopez02-star/reservasalud/actions/runs/47588820593) |
 | E12a | G0: Gitleaks bloquea un secreto | [E12a_20261206T005419Z.txt](E12a_20261206T005419Z.txt) | `a0e343a` |  |
 | E12b | G0: import-linter bloquea un import prohibido | [E12b_20261206T005432Z.txt](E12b_20261206T005432Z.txt) | `a0e343a` |  |
-| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261206T145007Z.txt](E13b_20261206T145007Z.txt) | `a0e343a` |  |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261206T145007Z.txt](E13b_20261206T145007Z.txt) | `a0e343a` | [ejecución](https://github.com/alopez02-star/reservasalud/actions/runs/47589579514) |
