@@ -17,3 +17,4 @@
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261205T232147Z.txt](E10b_20261205T232147Z.txt) | `13cffc4` |  |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261205T233807Z.txt](E11a_20261205T233807Z.txt) | `8b38ef5` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261205T233807Z.txt](E11b_20261205T233807Z.txt) | `8b38ef5` |  |
+| E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261206T004611Z.txt](E13a_20261206T004611Z.txt) | `11d6432` || [ejecución](https://github.com/alopez02-star/reservasalud/actions/runs/47588820593) |
