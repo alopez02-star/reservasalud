@@ -12,6 +12,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-07 | E041 | Primera versión: alcance, línea base de la Parte C, requisitos RC-1 a RC-6, normativa, roles, DoD, inicio de la estrategia de pruebas, gates G0 a G6, plazos de seguridad, métricas, riesgos y revisión |
+| 0.1 | 2026-12-07 | E041 | Cierre del Lab 2: G0 a G3 implantados con su evidencia (§7) y columna v1.0.0 de las métricas (§12), medida en `main` tras el PR #30 |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 
@@ -91,10 +92,10 @@ Punto de partida: antes de refactorizar, una red de pruebas de caracterización 
 
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| G0 · Antes de cada commit | Estilo, secretos y arquitectura | 0 errores de Ruff, 0 secretos de Gitleaks, 0 contratos rotos de import-linter | Hard: el commit no se crea | Autor | Salida de pre-commit (E12) | En implantación (Lab 2) |
-| G1 · En cada PR | Build, pruebas, SAST y SCA | Pruebas en verde; 0 hallazgos de Semgrep; 0 CVE altas o críticas en Trivy | Hard: check obligatorio en el ruleset | Autor | Checks del PR en GitHub Actions (E13) | En implantación (Lab 2) |
-| G2 · Calidad del código nuevo | «Clean as You Code» | Quality gate «Sonar way»: deuda ≤ 5 %, cobertura ≥ 80 %, 0 vulnerabilidades y hotspots revisados en el código nuevo | Hard: check obligatorio | Autor | Quality gate del PR en SonarQube Cloud (E13) | En implantación (Lab 2) |
-| G3 · Revisión | Aprobación de un propietario del código | 1 aprobación de CODEOWNERS | Hard: ruleset de `main` | Revisor asignado | Revisión aprobada en el PR (E14) | En implantación (Lab 2) |
+| G0 · Antes de cada commit | Estilo, secretos y arquitectura | 0 errores de Ruff, 0 secretos de Gitleaks, 0 contratos rotos de import-linter | Hard: el commit no se crea | Autor | Hooks de `.pre-commit-config.yaml`; bloqueos en E12a (Gitleaks) y E12b (import-linter) | Implantado (Lab 2) |
+| G1 · En cada PR | Build, pruebas, SAST y SCA | Pruebas en verde; 0 hallazgos de Semgrep; 0 CVE altas o críticas en Trivy | Hard: check obligatorio en el ruleset | Autor | Checks «G1 · Build, estilo, arquitectura y pruebas», «G1 · SAST (Semgrep)» y «G1 · SCA (Trivy)» de `calidad.yml`, obligatorios en el ruleset; E13a, E13b y E14a | Implantado (Lab 2) |
+| G2 · Calidad del código nuevo | «Clean as You Code» | Quality gate «Sonar way»: deuda ≤ 5 %, cobertura ≥ 80 %, 0 vulnerabilidades y hotspots revisados en el código nuevo | Hard: check obligatorio | Autor | Check «G2 · SonarQube Cloud (Sonar way)», obligatorio en el ruleset; E13b | Implantado (Lab 2) |
+| G3 · Revisión | Aprobación de un propietario del código | 1 aprobación de CODEOWNERS | Hard: ruleset de `main` | Revisor asignado | `.github/CODEOWNERS` y ruleset «main protegida» (1 aprobación de code owner, último push aprobado, conversaciones resueltas); E14b y E14c | Implantado (Lab 2) |
 | G4 · Cadena de suministro y release | Artefacto verificable | SBOM generado, artefacto firmado y con procedencia | Hard | Responsable de calidad | Release con SBOM y atestación | Planificado (Lab 4) |
 | G5 · Pruebas avanzadas | Calidad de la suite de pruebas | Umbral de mutación por definir con la línea base del Lab 3 | Soft al principio | Autor | Informe de mutación | Planificado (Lab 3) |
 | G6 · Producción | Salud del despliegue | Presupuesto de error del SLO de RC-6 no agotado | Hard: se detiene el despliegue (canary) | Responsable de calidad | Panel de SLO | Planificado (Lab 5) |
@@ -119,16 +120,17 @@ Estado actual: la inyección SQL de `historial()` se corrigió en el PR #16 con 
 
 | Métrica | Línea base (0.9, 02/12/2026) | v1.0.0 |
 |---|---|---|
-| Líneas de código | 431 | |
-| Ratio de deuda técnica | 0,7 % (A) | |
-| Vulnerabilidades (bloqueantes) | 7 (3) | |
-| Security hotspots | 0 | |
-| Duplicaciones | 0,0 % | |
-| V(G) máxima | 13 (`reservar`) | |
-| Puntuación del hotspot `servicio_citas.py` | 240 | |
-| Bus factor de `servicio_citas.py` | 80 % una persona | |
-| Cobertura de pruebas | 0 % | |
-| Contratos de arquitectura | No hay | |
+| Líneas de código | 431 | 386 |
+| Ratio de deuda técnica | 0,7 % (A) | 0,2 % (A) |
+| Vulnerabilidades (bloqueantes) | 7 (3) | 0 (0) |
+| Security hotspots | 0 | 0 |
+| Duplicaciones | 0,0 % | 0,0 % |
+| V(G) máxima | 13 (`reservar`) | 8 (`validar_solicitud`) |
+| Puntuación del hotspot `servicio_citas.py` | 240 | No aplica: el archivo se eliminó al repartirlo en dominio, aplicación y adaptadores (PR #18) |
+| Bus factor de `servicio_citas.py` | 80 % una persona | No aplica: archivo eliminado |
+| Número de pruebas | 0 | 49 (33 de caracterización y 16 unitarias) |
+| Cobertura de pruebas | 0 % | 99,3 % |
+| Contratos de arquitectura | No hay | 3 cumplidos, 0 rotos (import-linter) |
 
 ## 13. Riesgos  ·  Lab 2
 

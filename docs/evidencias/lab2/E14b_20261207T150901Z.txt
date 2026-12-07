@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E041 · repo=alopez02-star/reservasalud · rama=test/fuego-g3 · commit=f6ebc10 · hora=2026-12-07T15:09:01Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge --squash
+
+X Pull request alopez02-star/reservasalud#26 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1
