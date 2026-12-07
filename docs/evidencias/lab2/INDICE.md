@@ -14,3 +14,5 @@
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261207T004735Z.txt](E9_20261207T004735Z.txt) | `7dee79a` | [PR #18](https://github.com/alopez02-star/reservasalud/pull/18) |
 | E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261207T005417Z.txt](E10a_20261207T005417Z.txt) | `8d8a37f` | [PR #20](https://github.com/alopez02-star/reservasalud/pull/20) |
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261207T005440Z.txt](E10b_20261207T005440Z.txt) | `8d8a37f` | [PR #20](https://github.com/alopez02-star/reservasalud/pull/20) |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261207T010505Z.txt](E11a_20261207T010505Z.txt) | `b9a96b9` | [PR #22](https://github.com/alopez02-star/reservasalud/pull/22) |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261207T010505Z.txt](E11b_20261207T010505Z.txt) | `b9a96b9` | [PR #22](https://github.com/alopez02-star/reservasalud/pull/22) |

@@ -170,4 +170,34 @@ SonarQube sí la detectó en C.1: es una vulnerabilidad de severidad Blocker, re
 
 ## Sesión 3 (Partes G y H)
 
+### Parte G · Refactorización a puertos y adaptadores
+
+Rama `refactor/puertos-adaptadores`, un commit por paso: dominio (G.2), casos de uso (G.3), adaptadores (G.4), raíz de composición y nuevo `main.py` (G.5) y retirada de `servicio_citas.py` (G.6). Las 33 pruebas de caracterización pasaron después de cada paso y también sin el servicio heredado (E9). PR #18 (Issue #17).
+
+**G.2 · Pregunta de reflexión.** Las tres flechas rojas del mapa de la Parte B se han convertido en los tres puertos: la de PostgreSQL (`create_engine` y el SQL) es `RepositorioCitas`, la de Mailpit (`smtplib.SMTP`) es `Notificador` y la del reloj del sistema (`datetime.now()`) es `Reloj`. El reloj es un puerto porque «ahora» también es una dependencia externa: si el dominio llama a `datetime.now()`, el resultado de reglas como «no se puede reservar en el pasado» o «solo con 24 horas de antelación» depende del día y la hora a la que se ejecute la prueba. Como puerto, en producción lo cumple `RelojSistema` y en las pruebas un `RelojFijo` que devuelve siempre el mismo instante, así que esas reglas se pueden probar en cualquier momento y con valores límite exactos.
+
+**G.7 · Pruebas unitarias con dobles.** 16 pruebas en `tests/unit/` con un fake (repositorio en memoria), un spy (notificaciones) y un stub (reloj fijo). La regla de las 24 horas, que en la Parte E no se pudo probar, ahora tiene sus valores límite: con 24 h y 1 min y con 24 h exactas se permite cancelar (la regla usa `<`), con 23 h 59 min no. `test_api.py` comprueba la traducción de errores a 404, 409 y 422. PR #20 (Issue #19).
+
+**G.8 · Medición (E10a, E10b).** Cinco ejecuciones de cada suite: caracterización 33 pruebas, media 3,014 s, tc = 91,3 ms por prueba; unitarias 16 pruebas, media 0,03 s, tu = 1,9 ms por prueba. Con Docker parado las unitarias pasan igual (E10b).
+
+Cálculo para N = 400 pruebas y f = 0,9:
+
+- T_todas = N × tc = 400 × 91,3 ms = 36 520 ms ≈ 36,5 s.
+- T_pirámide = f × N × tu + (1 − f) × N × tc = 0,9 × 400 × 1,9 ms + 0,1 × 400 × 91,3 ms = 684 ms + 3 652 ms = 4 336 ms ≈ 4,3 s.
+- Cociente = 36,52 / 4,336 ≈ 8,4.
+
+Comprobación de sentido: con f = 0 las dos fórmulas dan 36,5 s; con f = 1 la suite tardaría 400 × 1,9 ms ≈ 0,8 s. El cociente, 8,4, está entre 1 y tc / tu = 91,3 / 1,9 ≈ 48, como debe.
+
+Por tanto, con la pirámide la suite sería unas 8 veces más rápida. RC-3 se cumple con mucho margen: las pruebas unitarias pasan sin PostgreSQL ni SMTP (E10b, con Docker parado) y tardan 0,03 s de media, muy por debajo de los 10 s; incluso con 360 pruebas unitarias serían unos 0,7 s. Y la prueba de las 24 horas ya es determinista: con `RelojFijo` el «ahora» es siempre el mismo, así que los tres valores límite dan el mismo resultado se ejecuten el día y a la hora que sea.
+
+### Parte H · La arquitectura como prueba
+
+Tres contratos de import-linter en `pyproject.toml`: capas `api > adaptadores > aplicacion > dominio`, el dominio no conoce frameworks ni infraestructura y los casos de uso no hablan con tecnología. Resultado: `Contracts: 3 kept, 0 broken` (E11b).
+
+Prueba de fuego: con `import smtplib` y `from sqlalchemy import text` en `dominio/modelos.py`, `lint-imports` termina con código 1 y dos contratos rotos (E11a). Lo deshice con `git restore`.
+
+**H.2 · Pregunta de reflexión.** Porque `aplicacion/citas.py` importa `dominio.modelos`, y `modelos` era quien importaba `smtplib` y `sqlalchemy`. Un contrato `forbidden` de import-linter no mira solo los imports directos, sino todo el grafo: la cadena `aplicacion.citas -> dominio.modelos -> smtplib` hace que los casos de uso dependan de `smtplib` aunque no lo importen. Las dependencias son transitivas: un módulo depende de todo lo que dependen sus imports. Por eso el dominio, que está en el centro y del que dependen todas las capas, tiene que ser puro: si se contamina, se contaminan todas las capas de encima. Y por eso conviene que los contratos se comprueben con una herramienta que vea las cadenas completas, porque en una revisión del PR solo se vería el import de `modelos.py`.
+
+ADR-0002: la arquitectura como prueba, con las alternativas (revisión manual, prueba propia con `ast`) y el riesgo aceptado (excepciones con `ignore_imports` sin justificar). PR «build: contratos de arquitectura con import-linter».
+
 ## Sesión 4 (Partes I y J)
