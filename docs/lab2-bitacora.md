@@ -250,3 +250,27 @@ Prueba de fuego: con `import smtplib` y `from sqlalchemy import text` en `domini
 ADR-0002: la arquitectura como prueba, con las alternativas (revisión manual, prueba propia con `ast`) y el riesgo aceptado (excepciones con `ignore_imports` sin justificar). PR «build: contratos de arquitectura con import-linter».
 
 ## Sesión 4 (Partes I y J)
+
+### Parte I · Los gates G0 a G3
+
+**I.1 · G0.** `pre-commit install` y `pre-commit run --all-files`: todos los hooks en «Passed».
+
+Gitleaks toma la clave del proyecto de SonarQube (`alopez02-star_reservasalud`) de `sonar-project.properties` por una clave de API, por la palabra «key» y la entropía del valor (regla `generic-api-key`). Es pública, así que es un falso positivo. No usé `--no-verify`: añadí un `.gitleaksignore` con la huella exacta de esa línea, y un token falso `ghp_…` en otro archivo se sigue bloqueando (E12a).
+
+**I.2 y I.3 · G1 y G2.** Regla propia de Semgrep `sql-construida-con-cadenas`, workflow `calidad.yml` y `sonar-project.properties` con la organización y el proyecto. Antes de subir nada creé el `SONAR_TOKEN` como secreto del repositorio y desactivé el análisis automático de SonarQube. Subí primero solo el commit de los gates: en el primer pipeline del PR #24 (E13a), Build, Semgrep y SonarQube en verde y Trivy en rojo por cuatro CVE altas de `python-multipart 0.0.17`.
+
+**I.4 · La CVE que bloquea G1.** `python-multipart 0.0.17` no la usa nadie (`grep` sin resultados, sin `Required-by`) y entró para una funcionalidad aplazada. La quité de `requirements.in` y `requirements.txt` y las 49 pruebas siguieron en verde. ADR-0003. Cerré el PR #5 de Dependabot, que solo subía la versión de una dependencia que ya no usamos. Con el segundo push, los cuatro checks quedaron en verde (E13b).
+
+**I.4 · Pregunta de reflexión.** Trivy en el pipeline avisa **en el momento del cambio**: si un PR trae una dependencia vulnerable, G1 lo bloquea antes de que llegue a `main`. Pero solo mira cuando se ejecuta el pipeline: si mañana se publica una CVE nueva de una dependencia que hoy está limpia y nadie abre un PR, Trivy no se entera. Dependabot vigila el repositorio **de forma continua**: cuando se publica una CVE que afecta a algo que ya está en `main`, abre una alerta y propone un PR con la versión corregida, aunque nadie esté tocando el código. A cambio, Dependabot no bloquea nada: solo avisa. Se complementan: Trivy impide que entre algo vulnerable y Dependabot detecta lo que se vuelve vulnerable después.
+
+**I.5 · G3.** `CODEOWNERS` con los dos usuarios y la regla «main protegida» endurecida: 1 aprobación, se descartan las aprobaciones al subir commits nuevos, revisión de code owner, el último push lo aprueba otra persona, conversaciones resueltas y los cuatro checks obligatorios con la rama al día.
+
+**I.6 · Pruebas de fuego.** Gitleaks bloqueó el commit de un token falso generado al momento: «leaks found: 1» (E12a). Para la E12b añadí `import sqlalchemy  # noqa: F401` en `dominio/modelos.py`: el `noqa` hace falta para que `ruff --fix` no borre el import antes de que llegue import-linter, que es el hook que tiene que bloquearlo. Import-linter lo bloqueó con dos contratos rotos (E12b). Aprendizaje: hay que comprobar **qué** hook bloquea, no solo que el commit no se crea.
+
+En G1, un PR de prueba (#25) metía el teléfono en la consulta de `historial` con un f-string: Semgrep falló con la regla `sql-construida-con-cadenas` (E14a), guardada con la ejecución ya terminada. Además, la prueba de caracterización `test_historial_no_es_vulnerable_a_inyeccion_sql` también falló: la inyección la para el SAST y también una prueba. En G3, un PR inocuo (#26) no se pudo fusionar sin aprobación: «the base branch policy prohibits the merge» (E14b) y `reviewDecision` en `REVIEW_REQUIRED` (E14c). Cerré los dos PR sin fusionar.
+
+**Un hallazgo de G2 en `main`.** En el PR #24 SonarQube pasó, porque solo mira el código nuevo del PR. Pero el análisis de `main` después de fusionarlo suspendió el gate: una vulnerabilidad BLOCKER (regla S6698) en `api/app.py:66`, la URL de la base de datos por defecto con usuario y contraseña. Era lo mismo que ya señalaba la revisión de la E8 (§1.8). Lo corregí en el PR #28 (Issue #27): `DATABASE_URL` pasa a ser obligatoria y, si falta, el servicio falla al arrancar en vez de conectarse en silencio a otra base de datos. Después, `main` en verde en los cuatro gates y 0 vulnerabilidades.
+
+### Parte J · Revisión final, Release y entrega
+
+**J.1 · Cierre del plan.** En el §7 del plan, G0 a G3 pasan a «Implantado» con el nombre del check o del archivo y sus evidencias. En el §12, la columna v1.0.0 medida en `main` después del PR #30: 386 líneas, deuda 0,2 % (A), 0 vulnerabilidades, 0 hotspots, 0,0 % de duplicaciones, V(G) máxima 8 (`validar_solicitud`, antes 13 en `reservar`), 49 pruebas con un 99,3 % de cobertura y 3 contratos de arquitectura cumplidos. `servicio_citas.py` ya no existe, así que su hotspot y su bus factor dejan de aplicar. Versión de `pyproject.toml`: 1.0.0.
