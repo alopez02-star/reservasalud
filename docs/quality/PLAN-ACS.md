@@ -107,7 +107,7 @@ Plazos de corrección desde que se detecta una vulnerabilidad (plan de ReservaSa
 
 Controles al terminar el Lab 2: Gitleaks en G0; Semgrep (con una regla propia para la inyección SQL) y Trivy en G1; SonarQube Cloud en G2; Dependabot (alertas y actualizaciones de seguridad); avisos de seguridad privados de GitHub para gestionar vulnerabilidades sin publicarlas.
 
-Estado actual: la inyección SQL de `historial()` está en un aviso privado (crítica, plazo de 48 h) y se corrige en la Parte E con una prueba de regresión.
+Estado actual: la inyección SQL de `historial()` se corrigió en el PR #16 con una consulta parametrizada y una prueba de regresión (E7a en rojo antes de corregir, E7b en verde después). El aviso de seguridad privado se cerró el 2026-12-07, dentro del plazo de 48 h.
 
 ## 9. Despliegue y gestión de cambios  ·  Lab 4
 
