@@ -35,6 +35,16 @@ En la lista aparece oralab-26ai con estado Exited (255) 5 days ago: es el conten
 - Revisor: la cuenta `Tubolimones`
 - Regla `main protegida` activa, sin excepciones. El push directo a `main` queda rechazado (E2, GH013, salida 1).
 
+**A.7 · Política de uso de IA.** Copiar una función de una IA y declararlo bien no te cuesta nada: ejecutas el código, explicas con tus palabras qué hace, dices para qué lo usaste y adjuntas el código y el prompt. Que un agente haga tus commits sí te cuesta. Con el descuento D2 se resta el 35 % de la nota o 3 puntos, lo que sea mayor, y eso pasa aunque entiendas todo. Un 8,0 se queda en 5,0. En los dos casos, después, la nota se multiplica por el factor del control de autoría.
+
+Creo que la política los separa porque en uno sigues tú al mando y en el otro no. Si copias una función, la lees, la pruebas y decides tú meterla en el repositorio. Si el agente hace el commit, es él quien decide qué entra, y tú solo le diste la orden.
+
+Además, un commit es la prueba de que una persona hizo ese cambio y se hizo responsable de él. Si el historial lo escribe un agente, ya no enseña cómo trabajaste tú. Por eso el descuento no depende de si lo entiendes: lo que se pierde es la prueba de que fuiste tú.
+
+Copiar de la documentación o de un foro es normal en la profesión, y la asignatura no lo penaliza. Lo que quiere ver es que entiendes lo que metes en tu proyecto y que sabes de dónde viene.
+
+Es lo mismo que hacías en el Lab 1 con la SBOM: saber el origen de cada dependencia para poder revisarla. Declarar de dónde sale un fragmento de código es aplicar esa misma idea al código. Se trata de que se pueda seguir quién hizo qué, y no de prohibir la IA.
+
 ### Parte B · Puesta en marcha
 
 **Errata de la guía:** los puertos reales son 18000 (API y `/docs`) y 18025 (Mailpit), no 8000 y 8025
