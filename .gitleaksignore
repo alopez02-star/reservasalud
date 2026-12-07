@@ -1,0 +1,3 @@
+# Falso positivo: la clave pública del proyecto en SonarQube Cloud no es un secreto
+# (regla generic-api-key por la palabra «key» y la entropía del valor). Solo esta línea.
+sonar-project.properties:generic-api-key:3
