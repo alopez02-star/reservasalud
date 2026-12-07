@@ -11,4 +11,4 @@
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261207T002912Z.txt](E7a_20261207T002912Z.txt) | `001f6d8` | [PR #16](https://github.com/alopez02-star/reservasalud/pull/16) |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261207T002915Z.txt](E7b_20261207T002915Z.txt) | `001f6d8` | [PR #16](https://github.com/alopez02-star/reservasalud/pull/16) |
 | E6 | Suite de caracterización completa en verde | [E6_20261207T002916Z.txt](E6_20261207T002916Z.txt) | `001f6d8` | [PR #16](https://github.com/alopez02-star/reservasalud/pull/16) |
-| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261207T004735Z.txt](E9_20261207T004735Z.txt) | `7dee79a` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261207T004735Z.txt](E9_20261207T004735Z.txt) | `7dee79a` | [PR #18](https://github.com/alopez02-star/reservasalud/pull/18) |
