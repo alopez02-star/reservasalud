@@ -11,6 +11,7 @@
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261207T002912Z.txt](E7a_20261207T002912Z.txt) | `001f6d8` | [PR #16](https://github.com/alopez02-star/reservasalud/pull/16) |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261207T002915Z.txt](E7b_20261207T002915Z.txt) | `001f6d8` | [PR #16](https://github.com/alopez02-star/reservasalud/pull/16) |
 | E6 | Suite de caracterización completa en verde | [E6_20261207T002916Z.txt](E6_20261207T002916Z.txt) | `001f6d8` | [PR #16](https://github.com/alopez02-star/reservasalud/pull/16) |
+| E8 | Revisión de la IA tal cual (chat, Claude Code) y su auditoría en `docs/revision-estructural.md` | [E8_revision-ia.md](E8_revision-ia.md) | `04c1bff` | [PR #30](https://github.com/alopez02-star/reservasalud/pull/30) |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261207T004735Z.txt](E9_20261207T004735Z.txt) | `7dee79a` | [PR #18](https://github.com/alopez02-star/reservasalud/pull/18) |
 | E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261207T005417Z.txt](E10a_20261207T005417Z.txt) | `8d8a37f` | [PR #20](https://github.com/alopez02-star/reservasalud/pull/20) |
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261207T005440Z.txt](E10b_20261207T005440Z.txt) | `8d8a37f` | [PR #20](https://github.com/alopez02-star/reservasalud/pull/20) |
